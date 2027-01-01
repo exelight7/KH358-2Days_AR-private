@@ -155,7 +155,7 @@ fn main() {
         .with_resizable(false)
         .with_maximizable(false)
         .with_decorations(false)
-        .with_visible(false)
+        .with_visible(cfg!(not(windows))) // on Windows it waits for its page, so no empty window flashes
         .build(&events)
         .expect("window");
     if let Some(m) = window.current_monitor() {
