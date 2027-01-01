@@ -159,7 +159,7 @@ fn main() {
         .build(&events)
         .expect("window");
     if let Some(m) = window.current_monitor() {
-        let (s, w, p) = (m.size(), window.outer_size(), m.position());
+        let (s, w, p) = (m.size(), size.to_physical::<u32>(m.scale_factor()), m.position()); // Linux has no size yet
         window.set_outer_position(tao::dpi::PhysicalPosition::new(
             p.x + (s.width as i32 - w.width as i32) / 2,
             p.y + (s.height as i32 - w.height as i32) / 2,
