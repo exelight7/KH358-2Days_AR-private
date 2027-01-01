@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>تعريب 358/2 Days</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="0">
+<div id="art" aria-hidden="true"></div>
+
+<header>
+  <span class="brand">EXELIGHT</span>
+  <span class="what">تعريب 358/2 Days</span>
+  <span class="demo" id="demo" hidden>وضع تجريبي: لا يغير أي ملف</span>
+  <nav class="win">
+    <button id="min" aria-label="تصغير" title="تصغير"><svg viewBox="0 0 12 12"><path d="M1 6h10"/></svg></button>
+    <button id="close" aria-label="إغلاق" title="إغلاق"><svg viewBox="0 0 12 12"><path d="M1.5 1.5l9 9m0-9l-9 9"/></svg></button>
+  </nav>
+</header>
+
+<main>
+  <section class="page side" data-page="0">
+    <h1><img src="logo.png" alt="Kingdom Hearts 358/2 Days"></h1>
+    <p class="big">التعريب العربي الكامل</p>
+    <p class="lead">الحوار والأفلام والقوائم والدروس واليوميات، كلها بالعربية الفصحى. دلنا على مجلد اللعبة والباقي علينا.</p>
+    <p class="note" id="manualNote" role="status" hidden></p>
+    <dl class="facts">
+      <div><dt>نص معرب</dt><dd id="texts">0</dd></div>
+      <div><dt>ملف</dt><dd id="files">0</dd></div>
+      <div><dt>فيلم مترجم</dt><dd>25</dd></div>
+    </dl>
+  </section>
+
+  <section class="page side" data-page="1">
+    <h2>أين اللعبة؟</h2>
+    <p class="lead">اختر المجلد الذي فيه الملف <bdi dir="ltr">khdays-native.exe</bdi>.</p>
+    <div class="pick" id="pick">
+      <input id="path" dir="ltr" spellcheck="false" autocomplete="off" aria-label="مجلد اللعبة">
+      <button id="browse" class="plain">استعراض</button>
+    </div>
+    <p class="status" id="status" role="status"></p>
+    <dl class="facts">
+      <div><dt>حجم التعريب</dt><dd id="size">—</dd></div>
+      <div><dt>مبني للإصدار</dt><dd id="built" dir="ltr">—</dd></div>
+      <div><dt>إصدار لعبتك</dt><dd id="yours" dir="ltr">—</dd></div>
+    </dl>
+    <button id="remove" class="plain danger" hidden>إزالة التعريب</button>
+  </section>
+
+  <section class="page side" data-page="2">
+    <h2>خيارات التثبيت</h2>
+    <label class="option"><input type="checkbox" id="instant" checked><span class="switch"></span>
+      <span><b>ظهور الجملة كاملة</b><small>تظهر جملة الحوار مرة واحدة بدل أن تكتب من اليسار. يشغل إضافة برمجية داخل اللعبة.</small></span></label>
+    <label class="option" id="shortcutRow"><input type="checkbox" id="shortcut"><span class="switch"></span>
+      <span><b>اختصار على سطح المكتب</b><small>تفتح اللعبة منه مباشرة.</small></span></label>
+    <p class="note">نحفظ ملفات اللعبة الأصلية قبل أي تغيير، وترجع كما كانت عند إزالة التعريب. ملفات الحفظ لا نلمسها.</p>
+  </section>
+
+  <section class="page side" data-page="3">
+    <p class="percent" dir="ltr"><span id="percent">0</span>%</p>
+    <h2 id="task"></h2>
+    <div class="bar"><i id="bar"></i></div>
+    <p class="lead" id="log" role="status"></p>
+    <div class="row" id="retry" hidden>
+      <button id="again" class="main">حاول مرة أخرى</button>
+      <button id="back2" class="plain">رجوع</button>
+    </div>
+  </section>
+
+  <section class="page side" data-page="4">
+    <h2 id="doneTitle"></h2>
+    <p class="lead" id="doneLead"></p>
+    <p class="note" id="doneNote"></p>
+    <div class="row">
+      <button id="play" class="main">شغل اللعبة</button>
+      <button id="finish" class="plain">إنهاء</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <ol id="line"><li>البداية</li><li>المجلد</li><li>الخيارات</li><li>التثبيت</li><li>النهاية</li></ol>
+  <div class="row" id="go">
+    <button id="prev" class="plain">السابق</button>
+    <button id="manual" class="plain">تثبيت يدوي بالنسخ واللصق</button>
+    <button id="next" class="main">لنبدأ</button>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+# L10N-STD 1.0: لا ملفات لعبة ولا مخرجات مولدة في git
+/01_original/**
+/02_extracted/**
+/03_translation/incoming/**
+/04_fonts/build/**
+/05_media/video/out/**
+/05_media/textures/out/**
+/06_build/**
+/07_patch/**
+/08_qa/audit/**
+/09_release/**
+/backups/**
+!**/_README.md
+__pycache__/
+*.pyc
+06_build/
+/app/target/
+/app/payload/
+/.claude/
+# only the shaper is used here
+/tools/vendor/game-arabization/*
+!/tools/vendor/game-arabization/ar_shape.py
+/tools/l10n_ws.py
+# working folders: kept on this machine only
+/00_admin/
+/01_original/
+/02_extracted/
+/04_fonts/
+/05_media/
+/07_patch/
+/08_qa/
+/09_release/
+/backups/
+/project.json
+/03_translation/*/
