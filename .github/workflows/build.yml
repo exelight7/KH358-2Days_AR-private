@@ -20,10 +20,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev libxdo-dev xvfb openbox x11-utils xdotool imagemagick
+        run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev libxdo-dev xvfb openbox x11-utils dbus-x11 gdb xdotool imagemagick
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: app
+          cache-on-failure: true
       - run: cargo test --locked
       - run: cargo build --release --locked
       - name: Open the window and go through the demo
@@ -34,9 +35,14 @@ jobs:
           printf 'texts\t8720\n%s\tmods/arabic/a.txt\n' "$(sha256sum < /tmp/try/payload/files/mods/arabic/a.txt | cut -d' ' -f1)" > /tmp/try/payload/manifest.tsv
           G="$HOME/.wine/drive_c/Games/Kingdom Hearts 3582 Days"; mkdir -p "$G/setup"; echo exe > "$G/khdays-native.exe"; echo 0.1.5 > "$G/setup/version.txt"
           export DISPLAY=:9 WEBKIT_DISABLE_COMPOSITING_MODE=1; Xvfb :9 -screen 0 1280x800x24 & sleep 2; openbox & sleep 1
-          /tmp/try/khdays-arabic & P=$!
-          sleep 8; import -window root shots/1.png; xwininfo -root -tree | head -40; ps aux | grep -i [w]ebkit
-          eval "$(xdotool search --name 358/2 getwindowgeometry --shell | tail -6)"; echo "$X $Y $WIDTH $HEIGHT"
+          /tmp/try/khdays-arabic > app.log 2>&1 & P=$!
+          sleep 10; cat app.log; import -window root shots/1.png
+          if ! W=$(xdotool search --name 358/2 | tail -1) || [ -z "$W" ]; then
+            sudo gdb -p $P -batch -ex "thread apply all bt 25" 2>/dev/null | grep -E "^#|^Thread"
+            kill $P; eval "$(dbus-launch --sh-syntax)"; /tmp/try/khdays-arabic & P=$!
+            sleep 10; import -window root shots/1.png; W=$(xdotool search --name 358/2 | tail -1)
+          fi
+          eval "$(xdotool getwindowgeometry --shell $W)"; echo "$X $Y $WIDTH $HEIGHT"
           for i in 2 3 4; do xdotool mousemove $((X + 1034)) $((Y + 631)) click 1; sleep 2; import -window root shots/$i.png; done
           sleep 8; import -window root shots/5.png
           kill $P
