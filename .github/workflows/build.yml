@@ -9,6 +9,7 @@ permissions:
 jobs:
   build:
     strategy:
+      fail-fast: false
       matrix:
         os: [windows-latest, ubuntu-22.04]
     runs-on: ${{ matrix.os }}
@@ -37,6 +38,7 @@ jobs:
           kill $P
           cat "$G/mods/arabic/a.txt" "$G/saves/settings.ini" "$G/arabic-app/receipt.tsv"
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: khdays-arabic-${{ runner.os }}
           path: |
